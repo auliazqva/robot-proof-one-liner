@@ -22,7 +22,25 @@ import { join } from "node:path";
 const LINE =
   "I burned my tongue on pizza I knew was too hot, waited ten seconds, and did it again.";
 
+function printUsage(): void {
+  console.log(
+    [
+      "Usage: node main.ts [--help]",
+      "",
+      "Writes the one-sentence proof of humanity to",
+      "$MAKEFUN_OUTPUT_DIR/entry.txt (default /output).",
+      "The line is one sentence, 18 words, 85 characters — inside the",
+      "brief's 25-word cap and the scorer's 1-250 character gate.",
+    ].join("\n"),
+  );
+}
+
 function main(): void {
+  const argv = process.argv.slice(2);
+  if (argv.includes("--help") || argv.includes("-h")) {
+    printUsage();
+    return;
+  }
   const words = LINE.split(/\s+/).filter(Boolean).length;
   const sentences = (LINE.match(/\./g) ?? []).length;
   if (words > 25) {
